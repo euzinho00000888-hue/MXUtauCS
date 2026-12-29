@@ -6,7 +6,7 @@ using System.Text;
 
 namespace MXUtau;
 
-public class Note { public int Start, Length, Tone, Volume = 100, Velocity = 100, VibLength, VibDepth = 25, VibPeriod = 175, VibIn = 10, VibOut = 10; public double Preutter = double.NaN, Overlap = double.NaN; // NaN = usa o oto public string Lyric = "a"; public Dictionary<int, int> Bend = new(), Dyn = new(); // Dyn: décimos de dB, passo de 30
+public class Note { public int Start, Length, Tone, Volume = 100, Velocity = 100, VibLength, VibDepth = 25, VibPeriod = 175, VibIn = 10, VibOut = 10; public double Preutter = double.NaN, Overlap = double.NaN; /* NaN = usa o oto */ public string Lyric = "a"; public Dictionary<int, int> Bend = new(), Dyn = new(); // Dyn: décimos de dB, passo de 30
     public List<PitchPoint> Points = new(); public bool SnapFirst = true;
     public Note Clone() { var n = (Note)MemberwiseClone(); n.Bend = new(Bend); n.Dyn = new(Dyn); n.Points = Points.Select(p => p.Copy()).ToList(); return n; } }
 

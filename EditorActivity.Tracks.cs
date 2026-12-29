@@ -1,7 +1,6 @@
 using System;
 using System.Linq;
 using Android.App;
-using Android.OS;
 
 namespace MXUtau;
 
