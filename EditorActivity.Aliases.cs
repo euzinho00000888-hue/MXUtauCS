@@ -27,7 +27,7 @@ public partial class EditorActivity
         }
         search.TextChanged += (s, e) => Fill();
         list.ItemClick += (s, e) => Hear(shown[e.Position]);
-        var box = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        var box = new LinearLayout(this) { Orientation = Android.Widget.Orientation.Vertical };
         box.AddView(search);
         box.AddView(list);
         Fill();
@@ -68,7 +68,7 @@ public partial class EditorActivity
         if (!System.IO.Directory.Exists(VoiceDir)) { Say("Importe uma voz (.zip) primeiro"); return; }
         var prefix = new EditText(this) { Hint = "Prefixo do alias (opcional)", Text = Synth.OtoPrefix };
         var suffix = new EditText(this) { Hint = "Sufixo do alias (opcional)", Text = Synth.OtoSuffix };
-        var box = new LinearLayout(this) { Orientation = Orientation.Vertical };
+        var box = new LinearLayout(this) { Orientation = Android.Widget.Orientation.Vertical };
         box.AddView(prefix);
         box.AddView(suffix);
         var vcv = new CheckBox(this) { Text = "Detectar VCV pelo nome (a ka)", Checked = Synth.OtoVcv };
